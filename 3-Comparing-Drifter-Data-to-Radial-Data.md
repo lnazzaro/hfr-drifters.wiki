@@ -5,4 +5,6 @@ Use [drifterVradials.m](https://github.com/lnazzaro/hfr-drifters/blob/master/sta
 `stats = drifterVradials({radialMatches.LOVE.ideal, radialMatches.LOVE.measured}, 'names', {'ideal','measured'}, 'drifter',drifterData);`
 
 would return a structured array (stats) with _N_, _RMSE_, and _r_ for both radial datasets, a map of the drifter track,
+![drifterVradials_driftertrack](https://marine.rutgers.edu/~nazzaro/github/hfr-drifters-wiki/drifterVradials_ex1.png)
 and a line plot over the covered time period (note that because the comparison is for the same site but different types of radials, the nearest point and rotation angle is the same for each dataset and one drifter line is hidden behind the other).
+![drifterVradials_lineplot](https://marine.rutgers.edu/~nazzaro/github/hfr-drifters-wiki/drifterVradials_ex2.png)
