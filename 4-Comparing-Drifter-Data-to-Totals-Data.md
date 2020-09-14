@@ -7,6 +7,6 @@ Use [drifterVtotals.m](https://github.com/lnazzaro/hfr-drifters/blob/master/stat
 would return a structured array (_stats_) including N, RMSE of u and v velocities, complex correlation strength, and complex correlation directional offset for both totals datasets compared to the given drifter dataset, a list of all figures (_figureInfo_), a map of the drifter track
 ![drifterVtotals_driftertrack](https://marine.rutgers.edu/~nazzaro/github/hfr-drifters-wiki/drifterVtotals_ex1.png)
 two sets (one for 13MHz and one for 5MHz) of “current rose” plots for drifter data, matching totals data, and differences in direction and speed between the two for the entire time period
-![drifterVtotals_currentrose](https://marine.rutgers.edu/~nazzaro/github/hfr-drifters-wiki/drifterVtotals_ex2.png)
+
 and multiple images of drifter track with drifter and totals velocities plotted as arrows at each drifter location for short subsets of the entire time range to avoid overcrowding of the plot.
 ![drifterVtotals_velocities](https://marine.rutgers.edu/~nazzaro/github/hfr-drifters-wiki/drifterVtotals_ex3.png)
