@@ -1,0 +1,19 @@
+# Matching Drifter Data to HFR Data
+
+The output from [processDrifterFiles](https://github.com/lnazzaro/hfr-drifters/blob/master/processDrifterFiles.m) is fed to [drifter2hfr.m](https://github.com/lnazzaro/hfr-drifters/blob/master/drifter2hfr.m) as either the matlab structured array or the filename of the netcdf file holding the processed drifter data, and matched to HFR radial and/or totals data at matching locations and timestamps. See function for output format and function options.  We are still working out some bugs in the THREDDS option to access totals data, and any type of radial and totals data often takes a lot of processing time due to the quantity of data that needs to be read in. For best results, avoid using _'all'_ options for radials and totals and instead specify specific sites and/or networks.
+
+## Matching to Radials
+To get matching radials, data must be in subdirectories named as the 4-character site code. Within those site-specific subdirectories, files can be in _yyyy_mm_ subdirectories or all in the main site directory and must be named _RDLx_SITE_yyyy_mm_dd_HHMM*.ruv_, where _x_ is either _i_ (ideal) or _m_ (measured). By default, any radials with _VFLG>0_ (most often indicating Angseg/location issue) are removed before matching radials, but conditions can be added or removed by using the _'radialsToRemove'_ option. The nearest radial velocity at each timestamp for each given site is returned, as well as drifter velocity rotated to match the bearing of the radial velocity. To get radial velocities matching drifter data at only measured radials for Wildwood and Brigantine, for example, run
+
+`[drifterData, radialMatches, ~] = drifter2hfr(Data, 'radialDir', mainRadialDirectory, 'radialType', 'measured', 'radialSites', {'WILD', 'BRMR'});`
+
+## Matching to Totals
+To get matching totals, totals must be available as netcdf files. Until the THREDDS access method is working, only one set of totals can be matched within a call to drifter2hfr; however, this may change. Within the main totals directory provided to the function, there should be a separate netcdf file available for each timestep within the given totals directory, or _yyyy_mm_ subdirectories of the given directory. By default, any totals vectors exceeding _u_err_ of 0.6 or _v_err_ of 0.6 is removed before matching, but this can be modified with different thresholds or to include additional QC with the _totalsToRemove_ option. Because vector rotation is not applicable to totals data as it is in the radials, multiple options are available to match drifter data to totals data, including nearest point, mean or median within a radius, weighted mean within a radius (gaussian or exponential), and weighted mean inside an ellipse weighted N-S-E-W based on the drifter velocity u vs v. The default is weighted gaussian within radius 10km, but this can be modified using the _totalsComparisonMethod_ and _'maxSeparation'_ options. To get median totals velocities within 15km matching drifter data for both the 5MHz and 13MHz systems, for example, run
+
+`[drifterData, ~, totals5Matches] = drifter2hfr(Data, 'radialSites', 'none', 'totalsDir', main5MHzTotalsDirectory, 'totalsComparisonMethod', 'median', 'maxSeparation', 15);`
+
+`[drifterData, ~, totals13Matches] = drifter2hfr(Data, 'radialSites', 'none', 'totalsDir', main13MHzTotalsDirectory, 'totalsComparisonMethod', 'median', 'maxSeparation', 15);`
+
+Matching radials and totals can also be done in one combined call to drifter2hfr. For example, to get measured radials for WILD and BRMR as above, and the 5MHz totals as above, run
+
+`[drifterData, radialMatches, totals5Matches] = drifter2hfr(Data, 'radialDir', mainRadialDirectory, 'radialType', 'measured', 'radialSites', {'WILD', 'BRMR'}, 'totalsDir', main5MHzTotalsDirectory, 'totalsComparisonMethod', 'median', 'maxSeparation', 15);`
